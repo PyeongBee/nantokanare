@@ -18,7 +18,8 @@ npm run lint
 1. [supabase.com](https://supabase.com) 에서 프로젝트 생성
 2. 대시보드 → **SQL Editor** 에서 순서대로 실행
    - [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) — 테이블, 인덱스, RLS(공개 읽기)
-   - [supabase/seed.sql](supabase/seed.sql) — (선택) Mock 시드 데이터. 실제 데이터 입력 후에는 실행하지 마세요
+   - [supabase/seed_episodes_ko.sql](supabase/seed_episodes_ko.sql) — 한국판 1~98화 에피소드
+   - [supabase/seed_episode_tags.sql](supabase/seed_episode_tags.sql) — 태그와 에피소드별 태그 연결
 3. `.env.example` 을 `.env.local` 로 복사하고 **Project URL** 과 **publishable(anon) key** 입력
 4. `npm run dev` 재시작
 
