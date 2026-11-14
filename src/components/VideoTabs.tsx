@@ -1,0 +1,67 @@
+"use client";
+
+import { useState } from "react";
+import { toYoutubeEmbedUrl } from "@/lib/episodes";
+import WatchButtons from "./WatchButtons";
+
+type Lang = "ko" | "jp";
+
+export default function VideoTabs({
+  koUrl,
+  jpUrl,
+  title,
+}: {
+  koUrl: string | null;
+  jpUrl: string | null;
+  title: string;
+}) {
+  const [lang, setLang] = useState<Lang>(koUrl ? "ko" : "jp");
+  const url = lang === "ko" ? koUrl : jpUrl;
+  const embed = toYoutubeEmbedUrl(url);
+
+  return (
+    <section aria-label="영상" className="flex flex-col gap-3">
+      <div role="tablist" className="inline-flex w-fit rounded-full border-2 border-ink bg-chip p-0.5">
+        {(
+          [
+            ["ko", "한국판", koUrl, "bg-yellow"],
+            ["jp", "일본판", jpUrl, "bg-sky"],
+          ] as const
+        ).map(([value, label, link, activeColor]) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={lang === value}
+            disabled={!link}
+            onClick={() => setLang(value)}
+            className={`rounded-full px-4 py-1.5 font-display text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+              lang === value ? activeColor : "text-muted hover:text-ink"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {embed ? (
+        <div className="sticker aspect-video overflow-hidden rounded-3xl bg-black">
+          <iframe
+            src={embed}
+            title={`${title} (${lang === "ko" ? "한국판" : "일본판"})`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+            className="h-full w-full"
+          />
+        </div>
+      ) : (
+        <p className="rounded-3xl border-2 border-dashed border-ink/40 bg-white/60 py-16 text-center text-muted">
+          아직 연결된 영상 링크가 없어요.
+        </p>
+      )}
+
+      <WatchButtons koUrl={koUrl} jpUrl={jpUrl} />
+    </section>
+  );
+}
