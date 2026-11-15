@@ -1,4 +1,3 @@
-import { cacheLife, cacheTag } from "next/cache";
 import { episodes as mockEpisodes } from "@/data/episodes";
 import { tags as mockTags } from "@/data/tags";
 import type { Episode, Tag, TagCategory, TagRole } from "@/types";
@@ -6,7 +5,9 @@ import { getSupabase } from "./supabase";
 
 /**
  * 데이터 접근 계층. Supabase 환경변수가 없으면 src/data 의 Mock 으로 대체한다.
- * 결과는 'use cache' 로 캐시되며, 쓰기 후에는 revalidateTag("episodes" | "tags") 로 갱신한다.
+ * 지금은 캐시하지 않는다(요청 때마다 DB 를 읽는다). 호출하는 페이지는 <Suspense> 안에서 await 해야 한다.
+ * 캐시를 다시 켜려면 각 함수 맨 위에 "use cache" + cacheLife(...) + cacheTag("episodes" | "tags" | `episode-${id}`) 를 넣는다.
+ * (/api/cron/sync-youtube 가 삽입 후 revalidateTag("episodes", "max") 를 호출하므로 태그 이름을 맞춰야 한다)
  */
 
 // PostgREST 기본 최대 행 수(1000)를 넘는 데이터를 위해 페이지 단위로 읽는다
@@ -62,10 +63,6 @@ const toEpisode = (r: EpisodeRow): Episode => ({
 });
 
 export async function getTags(): Promise<Tag[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("tags");
-
   const supabase = getSupabase();
   if (!supabase) return mockTags;
 
@@ -80,10 +77,6 @@ export async function getTags(): Promise<Tag[]> {
 }
 
 export async function getEpisodes(): Promise<Episode[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("episodes");
-
   const supabase = getSupabase();
   if (!supabase) return mockEpisodes;
 
@@ -104,10 +97,6 @@ export async function getEpisodes(): Promise<Episode[]> {
 }
 
 export async function getEpisode(id: string): Promise<Episode | undefined> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("episodes", `episode-${id}`);
-
   const supabase = getSupabase();
   if (!supabase) return mockEpisodes.find((e) => e.id === id);
 

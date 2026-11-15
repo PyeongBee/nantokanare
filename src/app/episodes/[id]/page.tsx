@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import VideoTabs from "@/components/VideoTabs";
 import { getAdjacentEpisodes, getEpisode, getEpisodes, getTags } from "@/lib/data";
 import { toTagMap } from "@/lib/episodes";
@@ -16,8 +17,17 @@ export async function generateMetadata(props: PageProps<"/episodes/[id]">): Prom
   return { title: ep ? `${ep.animeEp}화 ${ep.titleKo}` : "에피소드" };
 }
 
-export default async function EpisodePage(props: PageProps<"/episodes/[id]">) {
-  const { id } = await props.params;
+export default function EpisodePage(props: PageProps<"/episodes/[id]">) {
+  // 데이터는 캐시하지 않고 요청 때마다 읽는다. 그래서 params 와 DB 조회를 Suspense 안에서 await 한다.
+  return (
+    <Suspense fallback={<p className="py-20 text-center font-display text-muted">불러오는 중…</p>}>
+      <EpisodeContent params={props.params} />
+    </Suspense>
+  );
+}
+
+async function EpisodeContent({ params }: Pick<PageProps<"/episodes/[id]">, "params">) {
+  const { id } = await params;
   const episode = await getEpisode(id);
   if (!episode) notFound();
 
