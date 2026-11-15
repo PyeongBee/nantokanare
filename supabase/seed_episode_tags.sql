@@ -14,6 +14,7 @@ insert into public.tags (id, name_ko, name_jp, aliases, category, sort_order) va
   ('usagi', '우사기', 'うさぎ', array['토끼']::text[], 'character', 2),
   ('momonga', '모몬가', 'モモンガ', array['모몽가', '하늘다람쥐']::text[], 'character', 3),
   ('kurimanju', '쿠리만쥬', 'くりまんじゅう', array['쿠리 만주', '밤만쥬']::text[], 'character', 4),
+  ('shisa', '시사', 'シーサー', array[]::text[], 'character', 5),
   ('rakko', '라코', 'ラッコ', array['랏코', '해달']::text[], 'character', 6),
   ('armor-poset', '갑옷(포세트)', '鎧さん', array['포쉐트 갑옷']::text[], 'character', 9),
   ('old-bookstore', '옛 서점', '古本屋', array['헌책방', '헌책']::text[], 'object', 11),
@@ -41,7 +42,7 @@ insert into public.tags (id, name_ko, name_jp, aliases, category, sort_order) va
   ('sushi', '초밥', null, array['초밥가게']::text[], 'object', 117),
   ('coconut', '야자열매', null, array[]::text[], 'object', 118),
   ('rice', '무한 쌀밥', null, array['쌀밥', '밥']::text[], 'object', 119),
-  ('pajamas', '잠옷', null, array[]::text[], 'object', 120)
+  ('pajamas', '잠옷', null, array['파자마']::text[], 'object', 120)
 on conflict (id) do update set name_ko = excluded.name_ko, name_jp = excluded.name_jp,
   aliases = excluded.aliases, category = excluded.category, sort_order = excluded.sort_order;
 
