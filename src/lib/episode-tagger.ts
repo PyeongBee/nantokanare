@@ -2,7 +2,7 @@
  * 유튜브 영상 제목 + 설명란(줄거리·해시태그)에서 에피소드 태그를 뽑는다. (순수 함수, 외부 의존 없음)
  *
  * 규칙: 제목/줄거리/해시태그 안에 기존 태그의 이름(name_ko)이나 별칭(aliases)이 나오면 그 태그를 붙인다.
- * 1~98화 기존 태그(supabase/seed_episode_tags.sql)와 비교해 검증한 규칙이다.
+ * 규칙은 예전 1~98화 태그와 비교해 검증했다. (현재 seed_episode_tags.sql 은 1~26화만 담고 있다)
  */
 
 export interface TagVocabEntry {

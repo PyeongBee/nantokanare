@@ -27,7 +27,7 @@
 
 2. **Tags (태그)** — 필터 칩의 단위
    - `id`, `name_ko`, `name_jp` (선택), `aliases` (검색용 별칭, 예: 우사기 = 토끼)
-   - `category`: 태그 분류 → `character`(캐릭터) / `object`(사물·장소: 꿀벌, 옛 서점 등) / `theme`(상황·주제) 등 확장 가능
+   - `category`: 태그 분류 → `character`(캐릭터) / `place`(장소) / `situation`(상황) / `action`(행동) / `food`(음식) / `cameo`(카메오) / `object`(물건) / `story`(스토리)
    - `color_code`, `avatar_url` (선택)
    - 캐릭터 예시: 치이카와, 하치와레, 우사기, 모몬가, 쿠리만쥬, 시서, 라코, 아노코, 가츠요, 갑옷(포세트) 등
 

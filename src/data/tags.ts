@@ -11,6 +11,6 @@ export const tags: Tag[] = [
   { id: "anoko", nameKo: "아노코", nameJp: "あのこ", category: "character" },
   { id: "katsuyo", nameKo: "가츠요", nameJp: "かつよ", category: "character" },
   { id: "armor-poset", nameKo: "갑옷(포세트)", nameJp: "鎧さん", aliases: ["갑옷"], category: "character" },
-  { id: "honeybee", nameKo: "꿀벌", nameJp: "ミツバチ", category: "object" },
-  { id: "old-bookstore", nameKo: "옛 서점", nameJp: "古本屋", category: "object" },
+  { id: "honeybee", nameKo: "꿀벌", nameJp: "ミツバチ", category: "cameo" },
+  { id: "old-bookstore", nameKo: "옛 서점", nameJp: "古本屋", category: "place" },
 ];

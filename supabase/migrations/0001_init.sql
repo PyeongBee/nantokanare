@@ -8,7 +8,7 @@ create table public.tags (
   name_jp     text,
   aliases     text[] not null default '{}',           -- 검색용 별칭 (예: 우사기 → {'토끼'})
   category    text not null default 'character'
-              check (category in ('character', 'object', 'theme')),
+              check (category in ('character', 'place', 'situation', 'action', 'food', 'cameo', 'object', 'story')),
   sort_order  integer not null default 0,             -- 필터 칩 표시 순서 (작을수록 앞)
   created_at  timestamptz not null default now()
 );
