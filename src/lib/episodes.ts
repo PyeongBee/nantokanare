@@ -1,4 +1,4 @@
-import type { Episode, EpisodeFilter, SortOrder, Tag } from "@/types";
+import type { Episode, EpisodeFilter, EpisodeQuery, SortOrder, Tag } from "@/types";
 
 /**
  * 데이터 소스와 무관한 순수 함수들 (필터/검색/집계/URL 유틸).
@@ -7,12 +7,33 @@ import type { Episode, EpisodeFilter, SortOrder, Tag } from "@/types";
 
 export type TagMap = ReadonlyMap<string, Tag>;
 
+/** 목록은 한 번에 이만큼씩 불러온다 */
+export const EPISODE_PAGE_SIZE = 100;
+
+const MAX_QUERY_LENGTH = 100;
+
+/**
+ * URL 쿼리스트링(page 의 searchParams, route handler 의 URLSearchParams 모두) → 목록 조회 조건.
+ * 알 수 없는 태그 id 는 버리고, 정렬은 기본이 내림차순이다.
+ */
+export function parseEpisodeQuery(
+  get: (key: string) => string | null | undefined,
+  validTagIds: ReadonlySet<string>,
+): EpisodeQuery {
+  return {
+    tagIds: (get("tags") ?? "").split(",").filter((id) => validTagIds.has(id)),
+    mode: get("mode") === "or" ? "or" : "and",
+    query: (get("q") ?? "").trim().slice(0, MAX_QUERY_LENGTH),
+    sort: get("sort") === "asc" ? "asc" : "desc",
+  };
+}
+
 export const toTagMap = (tags: Tag[]): TagMap => new Map(tags.map((t) => [t.id, t]));
 
-const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+export const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, "");
 
 /** 태그의 검색 대상 문자열들 (한/일 이름 + 별칭) */
-function tagSearchTerms(tag: Tag): string[] {
+export function tagSearchTerms(tag: Tag): string[] {
   return [tag.nameKo, tag.nameJp, ...(tag.aliases ?? [])]
     .filter((s): s is string => Boolean(s))
     .map(normalize);

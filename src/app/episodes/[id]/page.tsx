@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import VideoTabs from "@/components/VideoTabs";
-import { getAdjacentEpisodes, getEpisode, getEpisodes, getTags } from "@/lib/data";
+import { getAdjacentEpisodes, getEpisode, getEpisodeIds, getTags } from "@/lib/data";
 import { toTagMap } from "@/lib/episodes";
 
 export async function generateStaticParams() {
-  return (await getEpisodes()).map((e) => ({ id: e.id }));
+  // id 만 가볍게 읽는다 (태그까지 붙은 전체 에피소드를 읽지 않는다)
+  return (await getEpisodeIds()).map((id) => ({ id }));
 }
 
 export async function generateMetadata(props: PageProps<"/episodes/[id]">): Promise<Metadata> {
@@ -31,9 +32,9 @@ async function EpisodeContent({ params }: Pick<PageProps<"/episodes/[id]">, "par
   const episode = await getEpisode(id);
   if (!episode) notFound();
 
-  const [all, tags] = await Promise.all([getEpisodes(), getTags()]);
+  // 이전/다음 화는 양옆 한 건씩만 조회한다 (전체 목록을 읽지 않는다)
+  const [{ prev, next }, tags] = await Promise.all([getAdjacentEpisodes(episode.animeEp), getTags()]);
   const tagMap = toTagMap(tags);
-  const { prev, next } = getAdjacentEpisodes(all, episode.id);
 
   return (
     <article className="sticker flex flex-col gap-6 rounded-3xl bg-panel p-5 sm:p-8">

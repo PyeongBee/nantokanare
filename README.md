@@ -25,8 +25,8 @@ npm run lint
 
 > `service_role` / secret 키는 `NEXT_PUBLIC_` 변수에 넣지 마세요. 브라우저에 노출됩니다.
 
-조회 결과는 `use cache`(1분)로 캐시됩니다. 데이터를 수정한 뒤 최대 1분 뒤 반영되며,
-관리자 기능을 만들면 `revalidateTag("episodes")` / `revalidateTag("tags")` 로 즉시 갱신할 수 있습니다.
+데이터는 캐시하지 않고 요청 때마다 DB 에서 읽으므로, 수정하면 바로 반영됩니다.
+에피소드 목록은 한 번에 100개씩만 읽습니다(기본 정렬은 회차 내림차순). 필터·검색·정렬은 DB 에서 처리하고, "더 보기" 가 다음 100개를 `/api/episodes` 로 가져옵니다.
 
 ## 구조
 
@@ -40,7 +40,7 @@ src/
 ├─ data/                      # tags.ts, episodes.ts  ← Supabase 미설정 시 쓰는 Mock 데이터
 ├─ lib/
 │  ├─ supabase.ts             # 읽기 전용 클라이언트 (env 없으면 null)
-│  ├─ data.ts                 # getEpisodes / getEpisode / getTags (Supabase ↔ Mock, 캐시)
+│  ├─ data.ts                 # getEpisodePage / getEpisode / getTags 등 (Supabase ↔ Mock, 캐시 없음)
 │  └─ episodes.ts             # 필터/검색/집계/유튜브 URL 순수 함수
 └─ types/index.ts             # Episode, Tag, EpisodeTag 타입
 ```

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { toYoutubeEmbedUrl } from "@/lib/episodes";
 import WatchButtons from "./WatchButtons";
 
@@ -18,6 +18,14 @@ export default function VideoTabs({
   const [lang, setLang] = useState<Lang>(koUrl ? "ko" : "jp");
   const url = lang === "ko" ? koUrl : jpUrl;
   const embed = toYoutubeEmbedUrl(url);
+
+  // cacheComponents 에서는 다른 화로 이동해도 이전 페이지가 <Activity> 로 display:none 상태로 남고,
+  // iframe 영상은 숨겨져도 재생이 계속된다. 페이지가 숨겨질 때 effect 정리 함수에서 iframe 을 내린다.
+  const [visible, setVisible] = useState(false);
+  useLayoutEffect(() => {
+    setVisible(true);
+    return () => setVisible(false);
+  }, []);
 
   return (
     <section aria-label="영상" className="flex flex-col gap-3">
@@ -46,14 +54,16 @@ export default function VideoTabs({
 
       {embed ? (
         <div className="sticker aspect-video overflow-hidden rounded-3xl bg-black">
-          <iframe
-            src={embed}
-            title={`${title} (${lang === "ko" ? "한국판" : "일본판"})`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-            className="h-full w-full"
-          />
+          {visible && (
+            <iframe
+              src={embed}
+              title={`${title} (${lang === "ko" ? "한국판" : "일본판"})`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+              className="h-full w-full"
+            />
+          )}
         </div>
       ) : (
         <p className="rounded-3xl border-2 border-dashed border-ink/40 bg-white/60 py-16 text-center text-muted">

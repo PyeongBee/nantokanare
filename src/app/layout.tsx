@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Gowun_Dodum, Jua } from "next/font/google";
 import Link from "next/link";
 import { Bush, Butterfly, Flower } from "@/components/Decor";
+import GithubIcon from "@/components/GithubIcon";
 import "./globals.css";
 
 const jua = Jua({ weight: "400", variable: "--font-jua", preload: false });
@@ -47,8 +48,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Bush className="pointer-events-none absolute bottom-0 left-0 w-44 sm:w-64" />
           <Bush className="pointer-events-none absolute bottom-0 right-0 w-40 -scale-x-100 sm:w-60" />
           <p className="relative px-4 pb-4 pt-24 text-center text-xs text-muted sm:pt-28">
-            <span className="rounded-full bg-panel/90 px-3 py-1">
-              비공식 팬 아카이브 · 치이카와 © ナガノ / ちいかわ製作委員会
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-panel/90 px-3 py-1">
+              비공식 팬 아카이브 by 평비
+              <a
+                href="https://github.com/PyeongBee/nantokanare"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub 저장소 (새 창)"
+                title="GitHub 저장소"
+                className="inline-flex text-ink transition-colors hover:text-rose"
+              >
+                <GithubIcon className="size-4" />
+              </a>
             </span>
           </p>
         </footer>

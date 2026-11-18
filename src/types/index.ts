@@ -42,3 +42,11 @@ export interface EpisodeFilter {
 }
 
 export type SortOrder = "asc" | "desc";
+
+/** 목록 조회 조건 (URL 쿼리스트링과 1:1). 정렬 기본값은 내림차순(최신 화 먼저). */
+export interface EpisodeQuery extends EpisodeFilter {
+  sort: SortOrder;
+}
+
+/** 이전화/다음화 링크에 필요한 최소 정보 */
+export type EpisodeNeighbor = Pick<Episode, "id" | "animeEp" | "titleKo">;
