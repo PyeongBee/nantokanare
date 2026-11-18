@@ -19,7 +19,7 @@ npm run lint
 2. 대시보드 → **SQL Editor** 에서 순서대로 실행
    - [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) — 테이블, 인덱스, RLS(공개 읽기)
    - [supabase/seed_episodes_ko.sql](supabase/seed_episodes_ko.sql) — 한국판 1~98화 에피소드
-   - [supabase/seed_episode_tags.sql](supabase/seed_episode_tags.sql) — 태그와 에피소드별 태그 연결
+   - [supabase/seed_episode_tags.sql](supabase/seed_episode_tags.sql) — 태그 전체 초기화 + 1~26화 태그 연결
 3. `.env.example` 을 `.env.local` 로 복사하고 **Project URL** 과 **publishable(anon) key** 입력
 4. `npm run dev` 재시작
 
@@ -35,7 +35,7 @@ src/
 ├─ app/
 │  ├─ page.tsx                # 메인: 검색 + 태그 필터 + 에피소드 카드
 │  ├─ episodes/[id]/page.tsx  # 상세: 한/일 영상 탭, 태그, 이전/다음화
-│  └─ admin/page.tsx          # 관리자 (준비 중)
+│  └─ admin/                  # 관리자: 에피소드별 해시태그 추가/수정/삭제 (ADMIN_PASSWORD 로그인)
 ├─ components/                # EpisodeBrowser, TagFilter, EpisodeCard, WatchButtons, VideoTabs
 ├─ data/                      # tags.ts, episodes.ts  ← Supabase 미설정 시 쓰는 Mock 데이터
 ├─ lib/

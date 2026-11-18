@@ -1,4 +1,4 @@
-export type TagCategory = "character" | "object" | "theme";
+export type TagCategory = "character" | "place" | "situation" | "action" | "food" | "cameo" | "object" | "story";
 
 export interface Tag {
   id: string;

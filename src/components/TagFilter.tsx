@@ -13,7 +13,7 @@ interface Props {
   onModeChange: (mode: FilterMode) => void;
 }
 
-const CATEGORY_ORDER: TagCategory[] = ["character", "object", "theme"];
+const CATEGORY_ORDER: TagCategory[] = ["character", "place", "situation", "action", "food", "cameo", "object", "story"];
 
 function Chip({
   active,
