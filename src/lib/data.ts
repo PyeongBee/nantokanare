@@ -85,6 +85,30 @@ export async function getTags(): Promise<Tag[]> {
   return data.map(toTag);
 }
 
+/**
+ * 에피소드 전체(태그 포함, 회차 오름차순). 관리자 화면처럼 전체 목록이 꼭 필요한 곳에서만 쓴다.
+ * 공개 목록은 getEpisodePage 로 100개씩 읽는다.
+ */
+export async function getEpisodes(): Promise<Episode[]> {
+  const supabase = getSupabase();
+  if (!supabase) return mockEpisodes;
+
+  const all: Episode[] = [];
+  for (let from = 0; ; from += DB_MAX_ROWS) {
+    const { data, error } = await supabase
+      .from("episodes")
+      .select(EPISODE_SELECT)
+      .order("anime_ep")
+      .order("id")
+      .range(from, from + DB_MAX_ROWS - 1)
+      .overrideTypes<EpisodeRow[], { merge: false }>();
+    if (error) throw new Error(`Supabase episodes 조회 실패: ${error.message}`);
+    all.push(...data.map(toEpisode));
+    if (data.length < DB_MAX_ROWS) break;
+  }
+  return all;
+}
+
 export interface EpisodePage {
   episodes: Episode[];
   /** 조건에 맞는 전체 개수 (이번에 돌려준 개수가 아니다) */
