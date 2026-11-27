@@ -13,7 +13,8 @@ interface Props {
   onModeChange: (mode: FilterMode) => void;
 }
 
-const CATEGORY_ORDER: TagCategory[] = ["character", "place", "situation", "action", "food", "cameo", "object", "story"];
+// 필터 칩으로 보여 줄 분류. 나머지 분류(장소·상황·행동 등)는 DB 에는 있지만 칩으로는 노출하지 않는다 (검색창으로는 찾을 수 있다)
+const CATEGORY_ORDER: TagCategory[] = ["character", "story"];
 
 function Chip({
   active,
