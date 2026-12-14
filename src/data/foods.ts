@@ -105,24 +105,30 @@ export const FOOD_GUIDES: Record<string, FoodGuide> = {
     ],
   },
   까르메라: {
-    nameJp: "カルメ焼き",
-    reading: "카루메야키",
-    emoji: "🍯",
-    hook: "설탕이 부풀어 오르는 옛날 간식",
+    nameJp: "チャルメラ",
+    reading: "차루메라",
+    emoji: "🍜",
+    hook: "하치와레가 이름을 잘못 읽은 그 봉지라멘",
+    inChiikawa:
+      "5화에서 하치와레가 봉지라멘을 가져와 이름을 '까리메라(チャリメラ)'라고 잘못 읽어요. 치이카와는 고쳐 줄지 망설이고, 둘은 끓여서 같이 먹어요. 후편에서 하치와레가 쑥스러워하며 진짜 이름 '까르메라(チャルメラ)'를 말하고 함께 웃어요.",
     history: [
-      "설은 여러 가지지만, 16~17세기 무렵 포르투갈과의 교역으로 전해졌다고 해요. 이름은 포르투갈어 caramelo에서 왔다고 전해져요.",
-      "굵은 설탕(자라메)과 물을 끓이고 베이킹소다를 넣어 부풀려요. 한국의 뽑기(달고나)와 원리가 비슷해요.",
+      "일본 묘조식품(明星食品)이 1966년에 내놓은 인스턴트 봉지라멘이에요. 포장마차 라멘 맛을 집에서 즐긴다는 컨셉이에요.",
+      "이름은 포장마차 라멘 장수가 불던 피리 '차루메라'에서 왔어요. 포르투갈어 charamela가 어원이에요.",
     ],
     today: [
-      "예전에는 집이나 축제 노점에서 흔했지만 지금은 보기 드물어졌어요. 일부 막과자 가게에서 팔고, 과학 실험으로 만들어 보기도 해요.",
+      "가리비 육수와 따로 넣는 '나무열매 스파이스(木の実のスパイス)'가 대표 특징이에요.",
+      "치이카와와는 2023년부터 콜라보 패키지와 TV 광고를 했고, 미니컵 라면도 나왔어요. 콜라보 상품은 기간에 따라 구하기 어려울 수 있어요.",
     ],
     videos: [
-      { youtubeId: "hCctMRyPLHA", title: "성공률 높은 카루메야키 만들기" },
-      { youtubeId: "Uj_M0XWvgHE", title: "과학 시간의 그 간식 만들어 보기" },
+      { youtubeId: "PyIPtKpds3w", title: "치이카와 콜라보 광고 '차리메라' 편" },
+      { youtubeId: "A2Sx4H1mf5A", title: "콜라보 광고 2탄 '가리비 삼중주' 편" },
+      { youtubeId: "8dxyZHb3xmg", title: "치이카와 콜라보 라면 끓여 먹어 보기" },
     ],
     sources: [
-      { label: "DELISH KITCHEN: 유래와 만드는 법", url: "https://delishkitchen.tv/articles/2262" },
-      { label: "macaroni: 추억의 간식", url: "https://macaro-ni.jp/45755" },
+      { label: "appbank: 5화 내용", url: "https://www.appbank.net/2023/01/25/chiikawa/2384282.php" },
+      { label: "All About: 차루메라의 역사", url: "https://news.allabout.co.jp/articles/o/128197/" },
+      { label: "bestcalendar: 발매일과 이름의 유래", url: "https://bestcalendar.jp/dates/kinenbi/129665" },
+      { label: "アニメ!アニメ!: 치이카와 콜라보", url: "https://anime.eiga.com/news/120509/" },
     ],
   },
   주먹밥: {
