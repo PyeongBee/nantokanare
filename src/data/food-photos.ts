@@ -24,10 +24,6 @@ export const FOOD_PHOTOS: Record<string, FoodPhoto[]> = {
     { file: "Pudding - プリン - Flickr - Kanko.jpg", author: "Kanko*", license: "CC BY 2.0", caption: "캐러멜을 얹은 푸딩" },
     { file: "Ezaki Glico Pucchin Pudding.jpg", author: "Tokumeigakarinoaoshima", license: "CC BY-SA 4.0", caption: "글리코 푸치 프린" },
   ],
-  "까르메라": [
-    { file: "カルメ焼き Pcs34560 IMG8048.jpg", author: "pcs34560", license: "Public domain", caption: "포장해 파는 카루메야키" },
-    { file: "Karume-yaki stall by Another side of yukita in Asakusa.jpg", author: "Another side of yukita", license: "CC BY 2.0", caption: "아사쿠사의 카루메야키 노점" },
-  ],
   "주먹밥": [
     { file: "Onigiri 001.jpg", author: "Ocdp", license: "CC0", caption: "김을 두른 삼각 오니기리" },
     { file: "Onigiri 002.jpg", author: "Ocdp", license: "CC0", caption: "둥글게 쥔 오니기리" },
