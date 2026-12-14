@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import EpisodeBrowser from "@/components/EpisodeBrowser";
+import MukbangTeaser from "@/components/food/MukbangTeaser";
+import { connection } from "next/server";
 import { getEpisodePage, getTagCounts, getTags } from "@/lib/data";
 import { parseEpisodeQuery } from "@/lib/episodes";
 
@@ -14,6 +16,9 @@ export default function Home(props: PageProps<"/">) {
           캐릭터 태그로 에피소드를 찾고, 한국판·일본판 유튜브로 바로 보세요.
         </p>
       </section>
+      <Suspense fallback={null}>
+        <Teaser />
+      </Suspense>
       {/* 데이터는 캐시하지 않고 요청 때마다 읽는다. 그래서 searchParams 와 DB 조회를 Suspense 안에서 await 한다.
           (EpisodeBrowser 의 useSearchParams 도 이 경계가 받는다) */}
       <Suspense fallback={<p className="py-20 text-center font-display text-muted">불러오는 중…</p>}>
@@ -21,6 +26,11 @@ export default function Home(props: PageProps<"/">) {
       </Suspense>
     </div>
   );
+}
+
+async function Teaser() {
+  await connection();
+  return <MukbangTeaser />;
 }
 
 async function Episodes({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
