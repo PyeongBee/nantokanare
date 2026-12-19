@@ -3,6 +3,8 @@ import { Gowun_Dodum, Jua } from "next/font/google";
 import Link from "next/link";
 import { Bush, Butterfly, Flower } from "@/components/Decor";
 import GithubIcon from "@/components/GithubIcon";
+import SiteNav, { NavLinks } from "@/components/SiteNav";
+import { Suspense } from "react";
 import "./globals.css";
 
 const jua = Jua({ weight: "400", variable: "--font-jua", preload: false });
@@ -38,6 +40,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               어떻게든 되겠지!
             </p>
           </div>
+          {/* usePathname 은 동적 라우트에서 Suspense 경계가 필요하다 */}
+          <Suspense fallback={<NavLinks pathname={null} />}>
+            <SiteNav />
+          </Suspense>
         </header>
 
         <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">

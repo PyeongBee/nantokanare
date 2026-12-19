@@ -22,7 +22,7 @@ insert into _new_tags values
   ('sweet-potato-bread', '고구마빵', array[]::text[], 'food'),
   ('gray-friend', '회색친구', array[]::text[], 'cameo'),
   ('workshop', '작업장', array[]::text[], 'place'),
-  ('snack', '과자', array[]::text[], 'food'),
+  ('snacks', '과자', array[]::text[], 'food'),
   ('frog-pouch', '개구리지갑', array[]::text[], 'object'),
   ('big-subjugation', '커다란 토벌', array[]::text[], 'story'),
   ('propeller', '프로펠러', array[]::text[], 'object'),

@@ -18,7 +18,7 @@ insert into _new_tags values
   ('drink', '음료', array[]::text[], 'food'),
   ('golden-armor', '황금갑옷', array[]::text[], 'cameo'),
   ('shisa', '시사', array[]::text[], 'character'),
-  ('snack', '과자', array[]::text[], 'food'),
+  ('snacks', '과자', array[]::text[], 'food'),
   ('field', '들판', array[]::text[], 'place'),
   ('pc-cafe', 'PC방', array[]::text[], 'place'),
   ('beer', '맥주', array[]::text[], 'food'),
